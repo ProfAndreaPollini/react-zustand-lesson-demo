@@ -2,11 +2,13 @@ import { useEffect } from 'react';
 import './App.css';
 import { useStore } from './store';
 import Dashboard from './components/Dashboard';
+import ResourceForm from './components/ResourceForm';
 
 function App() {
   // Prendiamo la funzione fetchResources dallo store
   const fetchResources = useStore((state) => state.fetchResources);
   const subscribeToUpdates = useStore((state) => state.subscribeToUpdates);
+  const addResource = useStore((state) => state.addResource);
 
   // BOOTSTRAPPING
   // L'unico useEffect dell'app! Serve solo per caricare i dati all'avvio.
@@ -26,6 +28,7 @@ function App() {
       <p>Stazione Spaziale Alpha - Monitoraggio Risorse</p>
 
       <main>
+        <ResourceForm handleAddResource={addResource} />
         <Dashboard />
       </main>
     </div>

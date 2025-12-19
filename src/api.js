@@ -47,6 +47,17 @@ export const api = {
     };
   },
 
+  addResource: async (data) => {
+    const record = await pb.collection('resources').create(data);
+    return {
+      id: record.id,
+      name: record.name,
+      quantity: record.quantity,
+      unit: record.unit,
+      type: record.type
+    };
+  },
+
   // [REALTIME] Sottoscrizione agli aggiornamenti
   subscribe: (callback) => {
     // Sottoscriviti a tutti i cambiamenti nella collection 'resources'
