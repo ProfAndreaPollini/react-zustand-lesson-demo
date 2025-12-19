@@ -56,6 +56,19 @@ export const useStore = create((set, get) => ({
         }
     },
 
+    addResource: async (data) => {
+        set({ isLoading: true, error: null });
+        try {
+            const newResource = await api.addResource(data);
+            set((state) => ({
+                resources: [...state.resources, newResource],
+                isLoading: false
+            }));
+        } catch (err) {
+            set({ error: err.message, isLoading: false });
+        }  
+    },
+
     // BONUS: Realtime Subscriptions
     subscribeToUpdates: () => {
         // Chiama la funzione subscribe dell'API
