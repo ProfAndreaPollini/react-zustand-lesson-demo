@@ -1,56 +1,69 @@
-# Workshop: "Space Cargo Manager"
+# Space Cargo Manager — React + Zustand Workshop
 
-- Stack: React + Zustand
-- Livello: Intermedio (Richiede basi di React)
+A teaching demo for intermediate React developers. The scenario: you're the IT officer on Space Station Alpha and need to build a control panel to monitor vital resources (Oxygen, Fuel, Food) using Zustand for state management.
 
-## Lo Scenario
-Non stiamo più solo contando numeri. Sei l'ufficiale IT della Stazione Spaziale Alpha. Devi costruire un pannello di controllo per monitorare le risorse vitali (Ossigeno, Carburante, Cibo).
-
-Il problema: I sensori sono lenti, ma l'equipaggio ha bisogno di un'interfaccia reattiva immediata. La soluzione: Usare Zustand per gestire lo stato locale e sincronizzarlo con il database.
-
-## Architettura e Requisiti
-
-### Obiettivi didattici:
-- Gestire uno stato complesso (array di oggetti) invece di un singolo numero.
-- Separare la logica di business (Store) dalla UI (Componenti).
-- Implementare "Optimistic Updates": la UI si aggiorna subito, poi chiama il server.
-
-### Vincoli Hardcore:
-- Nessun `useState` per i dati delle risorse.
-- Nessun "Prop Drilling" (passare lo stato di padre in figlio).
-- `useEffect` consentito solo una volta nell'App.jsx per il caricamento iniziale (bootstrapping).
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
 
 ---
 
-## Come Usare Questo Repository
+## What you'll learn
 
-Questa lezione è strutturata passo-passo. Puoi seguire l'evoluzione del codice attraverso la cronologia di **Git**.
+- Managing complex state (arrays of objects) with Zustand
+- Separating business logic (Store) from UI (Components)
+- **Optimistic Updates**: the UI updates immediately, then syncs with the server
+- Avoiding prop drilling with a global store
 
-### 1. Per Iniziare
-Clona il repository e installa le dipendenze:
+## Rules (the hard mode constraints)
+
+- No `useState` for resource data
+- No prop drilling
+- `useEffect` allowed only once (in `App.jsx`, for initial data loading)
+
+---
+
+## How to use this repo
+
+The lesson is structured step-by-step. Each chapter in `LESSON.md` corresponds to a Git commit.
+
 ```bash
-git clone <tuo-repo>
+git clone <repo-url>
 cd react-zustand-lesson-demo
 pnpm install
 pnpm dev
 ```
 
-### 2. Segui la Lezione
-Apri il file `LESSON.md`. Troverai la spiegazione teorica di ogni passo.
-Ogni capitolo di `LESSON.md` corrisponde a un commit Git.
-
-Per vedere il codice com'era in un punto specifico, puoi usare:
+To see the code at a specific step:
 ```bash
 git log --oneline
-# Trova l'hash del commit (es. "Step 1: Mock API setup")
-git checkout <hash>
+git checkout <commit-hash>
 ```
 
-### 3. I Passaggi (Branch/Commit)
-- **Step 1**: Mock API (Simulazione server).
-- **Step 2**: The Store (Configurazione Zustand).
-- **Step 3**: UI Implementation (Connessione Componenti).
-- **Step 4**: Optimistic Updates (Interattività).
-- **Step 5**: Bonus Realtime (Sincronizzazione istantanea).
+### Steps
 
-Buon divertimento, cadetti! 🚀
+| Step | Topic |
+|------|-------|
+| 1 | Mock API setup |
+| 2 | Zustand store configuration |
+| 3 | UI component wiring |
+| 4 | Optimistic updates |
+| 5 | (Bonus) Real-time sync |
+
+---
+
+## Tech Stack
+
+| Library | Use |
+|---------|-----|
+| React + Vite | Frontend |
+| Zustand | Global state management |
+| PocketBase | Backend (schema in `data/pb_schema.json`) |
+
+---
+
+## Project context
+
+Teaching material created by Simone Rossi for a React + Zustand workshop at IIS B. Castelli, Brescia.
+
+**Author:** Simone Rossi
